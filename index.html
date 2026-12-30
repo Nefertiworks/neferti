@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neferti</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+body{margin:0;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;padding:24px;box-sizing:border-box;background:#000;color:#f3eee4;font:17px/1.5 system-ui,sans-serif;text-align:center}
+img{width:200px;border-radius:40px}
+a,button{font:700 20px system-ui,sans-serif;min-height:56px;padding:12px 44px;box-sizing:border-box;border:0;border-radius:10px;background:#dcb473;color:#1b1712;text-decoration:none;cursor:pointer}
+p{margin:0;max-width:300px}[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="Neferti works">
+<button id="add" hidden>Add to phone</button>
+<p id="how">In Chrome, press ⋮ then “Add to Home screen”.</p>
+<a id="open" href="https://claude.ai/artifact/KVMRzq1uwprGZob8vwayDJ">Open</a>
+<script>
+const $=i=>document.getElementById(i),app=matchMedia('(display-mode: standalone)').matches;
+let ask;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('add').hidden=false;$('how').hidden=true});
+$('add').onclick=()=>ask?.prompt();
+addEventListener('appinstalled',()=>{$('add').hidden=true;$('how').hidden=false;$('how').textContent='Done. Open Neferti from your home screen.'});
+if(app){ // opened from the icon: go straight in, once; coming back shows the Open button
+  $('how').hidden=true;
+  if(!sessionStorage.getItem('went')){sessionStorage.setItem('went','1');location.href=$('open').href}
+}
+</script>
+</body>
+</html>
