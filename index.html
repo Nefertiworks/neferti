@@ -6,11 +6,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://claude.ai">
+<script>
+// Opened from the icon: go straight to Neferti and draw nothing on the way. "replace" leaves no page behind to come back to.
+const TO='https://claude.ai/artifact/KVMRzq1uwprGZob8vwayDJ',app=new URLSearchParams(location.search).has('app')||matchMedia('(display-mode: standalone)').matches;
+if(app){const h=document.documentElement;h.className='go';h.style.background='#000';location.replace(TO);
+  const show=()=>{h.className='back';if(document.getElementById('open'))return; // leaving stops the rest of the page from loading, so the button is made here
+    const b=document.body||h.appendChild(document.createElement('body')),a=b.appendChild(document.createElement('a'));a.id='open';a.href=TO;a.textContent='Open';
+    b.style.cssText='margin:0;min-height:100vh;display:grid;place-content:center';a.style.cssText='font:700 20px system-ui,sans-serif;padding:14px 44px;border-radius:10px;background:#dcb473;color:#1b1712;text-decoration:none'};
+  setTimeout(show,6000);addEventListener('pageshow',e=>{if(e.persisted)show()})} // only if it did not open
+navigator.serviceWorker?.register('sw.js').catch(()=>{});
+</script>
 <style>
 body{margin:0;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;padding:24px;box-sizing:border-box;background:#000;color:#f3eee4;font:17px/1.5 system-ui,sans-serif;text-align:center}
 img{width:200px;border-radius:40px}
 a{font:700 20px system-ui,sans-serif;min-height:56px;padding:12px 44px;box-sizing:border-box;border:0;border-radius:10px;background:#dcb473;color:#1b1712;text-decoration:none}
-p{margin:0;max-width:300px}[hidden]{display:none}
+html{background:#000}p{margin:0;max-width:300px}
+.go body{visibility:hidden}.back #how{display:none}
 </style>
 </head>
 <body>
@@ -18,12 +30,7 @@ p{margin:0;max-width:300px}[hidden]{display:none}
 <p id="how">In Chrome, press ⋮ then “Add to Home screen”. If it asks, choose “Create shortcut”.</p>
 <a id="open" href="https://claude.ai/artifact/KVMRzq1uwprGZob8vwayDJ">Open</a>
 <script>
-// The icon opens a normal Chrome tab (not an app window), because the microphone is refused in the small window.
-const $=i=>document.getElementById(i),app=new URLSearchParams(location.search).has('app')||matchMedia('(display-mode: standalone)').matches;
-if(app){ // opened from the icon: go straight in, once; coming back shows the Open button
-  $('how').hidden=true;
-  if(!sessionStorage.getItem('went')){sessionStorage.setItem('went','1');location.href=$('open').href}
-}else history.replaceState(null,'','?app=1'); // so a shortcut made from this page also goes straight in
+if(!app)history.replaceState(null,'','?app=1'); // so a shortcut made from this page also goes straight in
 </script>
 </body>
 </html>
